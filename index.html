@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Coach Mohan's Fitness & Lifestyle Studio | Vadavalli, Coimbatore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#050505;
+  --dark:#0d0d0d;
+  --card:#111;
+  --red:#c8102e;
+  --red2:#e8152f;
+  --red-glow:rgba(200,16,46,.4);
+  --gold:#c9963c;
+  --white:#f0f0f0;
+  --grey:#888;
+  --lgrey:#bbb;
+  --border:rgba(255,255,255,.07);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:'Barlow',sans-serif;
+  overflow-x:hidden;
+  cursor:none;
+  -webkit-font-smoothing:antialiased;
+}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:var(--red)}
+
+/* ── CUSTOM CURSOR ── */
+#cursor{
+  position:fixed;width:12px;height:12px;
+  background:var(--red);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width .2s,height .2s,background .2s;
+  mix-blend-mode:normal;
+}
+#cursor-ring{
+  position:fixed;width:40px;height:40px;
+  border:1px solid rgba(200,16,46,.5);
+  border-radius:50%;pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:all .12s ease;
+}
+body:hover #cursor{opacity:1}
+a:hover~#cursor,button:hover~#cursor{width:20px;height:20px;background:var(--red2)}
+
+/* ── LOADING SCREEN ── */
+#loader{
+  position:fixed;inset:0;background:var(--black);z-index:10000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity .8s ease, visibility .8s ease;
+}
+#loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-logo{
+  font-family:'Bebas Neue',sans-serif;font-size:3rem;letter-spacing:6px;
+  color:var(--white);margin-bottom:1.5rem;
+  animation:loaderPulse 1s ease infinite alternate;
+}
+.loader-logo span{color:var(--red)}
+.loader-bar-wrap{width:200px;height:2px;background:rgba(255,255,255,.1);border-radius:1px;overflow:hidden}
+.loader-bar{height:100%;background:linear-gradient(90deg,var(--red),var(--red2));width:0;transition:width .05s linear}
+.loader-percent{
+  font-family:'Barlow Condensed',sans-serif;font-size:.75rem;
+  letter-spacing:3px;color:var(--grey);margin-top:.75rem;text-transform:uppercase;
+}
+@keyframes loaderPulse{from{opacity:.6}to{opacity:1}}
+
+/* ── NAV ── */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:0 5vw;height:72px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all .4s ease;
+}
+.nav.scrolled{
+  background:rgba(5,5,5,.95);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);height:60px;
+}
+.nav-logo-main{
+  font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:3px;
+}
+.nav-logo-main span{color:var(--red)}
+.nav-logo-sub{
+  font-family:'Barlow Condensed',sans-serif;font-size:.55rem;
+  letter-spacing:3px;color:var(--grey);text-transform:uppercase;
+}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  font-family:'Barlow Condensed',sans-serif;font-size:.8rem;
+  letter-spacing:2px;text-transform:uppercase;color:var(--grey);
+  text-decoration:none;transition:color .3s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;
+  background:var(--red);transform:scaleX(0);transition:transform .3s;
+}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{
+  background:var(--red);color:var(--white)!important;
+  padding:8px 22px!important;border-radius:2px;
+  font-weight:700!important;letter-spacing:1.5px!important;
+  transition:box-shadow .3s,transform .2s!important;
+}
+.nav-cta:hover{box-shadow:0 0 25px var(--red-glow)!important;transform:translateY(-1px)!important}
+.nav-cta::after{display:none!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--white);transition:all .3s}
+.mobile-menu{
+  display:none;position:fixed;inset:0;background:rgba(5,5,5,.98);z-index:999;
+  flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  font-family:'Bebas Neue',sans-serif;font-size:2.8rem;letter-spacing:4px;
+  color:var(--white);text-decoration:none;transition:color .3s;
+}
+.mobile-menu a:hover{color:var(--red)}
+.mobile-close{position:absolute;top:1.5rem;right:5vw;background:none;border:none;color:var(--grey);font-size:1.8rem;cursor:pointer}
+
+/* ── HERO ── */
+.hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;overflow:hidden;
+}
+#hero-canvas{
+  position:absolute;inset:0;width:100%;height:100%;z-index:1;
+}
+.hero-bg-img{
+  position:absolute;inset:0;z-index:0;
+  background:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920&q=80') center/cover no-repeat;
+  filter:brightness(.25) contrast(1.2);
+  transform:scale(1.05);
+  animation:heroBgZoom 12s ease-in-out infinite alternate;
+}
+@keyframes heroBgZoom{from{transform:scale(1.05)}to{transform:scale(1.12)}}
+.hero-vignette{
+  position:absolute;inset:0;z-index:2;
+  background:
+    radial-gradient(ellipse 80% 80% at 20% 50%,rgba(200,16,46,.12) 0%,transparent 60%),
+    linear-gradient(to right,rgba(5,5,5,.9) 0%,rgba(5,5,5,.4) 60%,rgba(5,5,5,.7) 100%),
+    linear-gradient(to top,rgba(5,5,5,1) 0%,transparent 40%);
+}
+.hero-noise{
+  position:absolute;inset:0;z-index:3;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:.4;pointer-events:none;
+}
+.hero-grid{
+  position:absolute;inset:0;z-index:3;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:80px 80px;
+  animation:gridMove 20s linear infinite;
+}
+@keyframes gridMove{from{background-position:0 0}to{background-position:80px 80px}}
+.hero-scan{
+  position:absolute;top:0;left:0;right:0;height:2px;z-index:4;
+  background:linear-gradient(90deg,transparent,var(--red),transparent);
+  animation:scanLine 4s linear infinite;
+  opacity:.6;
+}
+@keyframes scanLine{from{top:-2px}to{top:100vh}}
+.hero-content{
+  position:relative;z-index:10;
+  padding:0 5vw;padding-top:120px;max-width:1000px;
+}
+.hero-overline{
+  display:inline-flex;align-items:center;gap:12px;
+  font-family:'Barlow Condensed',sans-serif;font-size:.75rem;
+  letter-spacing:5px;color:var(--red);text-transform:uppercase;
+  margin-bottom:1.5rem;opacity:0;
+  animation:fadeUp .8s .4s ease forwards;
+}
+.hero-overline-line{width:40px;height:1px;background:var(--red)}
+.hero-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(4rem,10vw,9.5rem);
+  line-height:.92;letter-spacing:3px;color:var(--white);
+  margin-bottom:1.5rem;opacity:0;
+  animation:fadeUp 1s .6s ease forwards;
+}
+.hero-title .line{display:block;overflow:hidden}
+.hero-title .accent{color:var(--red);text-shadow:0 0 60px rgba(200,16,46,.6)}
+.hero-sub{
+  font-size:clamp(.9rem,1.5vw,1.05rem);color:var(--lgrey);
+  font-weight:300;max-width:500px;line-height:1.8;
+  margin-bottom:2.5rem;opacity:0;
+  animation:fadeUp .8s .9s ease forwards;
+}
+.hero-btns{
+  display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem;
+  opacity:0;animation:fadeUp .8s 1.1s ease forwards;
+}
+.btn-p{
+  position:relative;display:inline-flex;align-items:center;gap:10px;
+  background:var(--red);color:var(--white);padding:15px 36px;
+  font-family:'Barlow Condensed',sans-serif;font-size:.95rem;
+  font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  text-decoration:none;border-radius:2px;border:none;cursor:pointer;
+  overflow:hidden;transition:transform .3s,box-shadow .3s;
+}
+.btn-p::before{
+  content:'';position:absolute;top:50%;left:50%;
+  width:0;height:0;background:rgba(255,255,255,.15);
+  border-radius:50%;transform:translate(-50%,-50%);
+  transition:width .5s,height .5s;
+}
+.btn-p:hover::before{width:300px;height:300px}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 10px 40px var(--red-glow),0 0 80px rgba(200,16,46,.2)}
+.btn-s{
+  display:inline-flex;align-items:center;gap:10px;
+  background:transparent;color:var(--white);padding:14px 36px;
+  font-family:'Barlow Condensed',sans-serif;font-size:.95rem;
+  font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  text-decoration:none;border-radius:2px;border:1px solid rgba(255,255,255,.2);
+  transition:all .3s;cursor:pointer;
+}
+.btn-s:hover{border-color:var(--red);color:var(--red);transform:translateY(-3px)}
+.hero-badges{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .8s 1.3s ease forwards;
+}
+.hero-badge{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);
+  backdrop-filter:blur(10px);
+  padding:10px 16px;border-radius:2px;
+  transition:all .3s;
+}
+.hero-badge:hover{background:rgba(200,16,46,.1);border-color:rgba(200,16,46,.3);transform:translateY(-2px)}
+.badge-icon{color:var(--red);font-size:.9rem}
+.badge-txt{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--lgrey)}
+.hero-scroll-cue{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;z-index:10;
+  opacity:0;animation:fadeIn 1s 2s ease forwards;
+}
+.scroll-mouse{
+  width:24px;height:38px;border:1px solid rgba(255,255,255,.3);
+  border-radius:12px;display:flex;justify-content:center;padding-top:6px;
+}
+.scroll-dot{
+  width:3px;height:8px;background:var(--red);border-radius:2px;
+  animation:scrollBounce 1.5s ease infinite;
+}
+.scroll-txt{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;letter-spacing:3px;color:var(--grey);text-transform:uppercase}
+@keyframes scrollBounce{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(10px);opacity:.3}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ── TRUST BAR ── */
+.trust-bar{
+  background:rgba(13,13,13,.9);
+  border-top:1px solid rgba(200,16,46,.3);
+  border-bottom:1px solid var(--border);
+  overflow:hidden;position:relative;
+}
+.trust-bar::before,.trust-bar::after{
+  content:'';position:absolute;top:0;bottom:0;width:100px;z-index:2;
+}
+.trust-bar::before{left:0;background:linear-gradient(to right,var(--dark),transparent)}
+.trust-bar::after{right:0;background:linear-gradient(to left,var(--dark),transparent)}
+.trust-track{display:flex;animation:scrollL 25s linear infinite;white-space:nowrap;width:max-content}
+.trust-track:hover{animation-play-state:paused}
+.trust-item{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:16px 2.5rem;border-right:1px solid var(--border);flex-shrink:0;
+}
+.t-icon{color:var(--red);font-size:.9rem}
+.t-txt{font-family:'Barlow Condensed',sans-serif;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:var(--lgrey)}
+@keyframes scrollL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SECTIONS BASE ── */
+.section{padding:110px 5vw;position:relative}
+.sec-label{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Barlow Condensed',sans-serif;font-size:.72rem;
+  letter-spacing:4px;text-transform:uppercase;color:var(--red);
+  margin-bottom:1rem;
+}
+.sec-label::before{content:'';width:30px;height:1px;background:var(--red)}
+.sec-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.5rem,5vw,5rem);
+  line-height:.95;letter-spacing:2px;color:var(--white);
+  margin-bottom:1.5rem;
+}
+.sec-title span{color:var(--red)}
+.sec-sub{font-size:.95rem;color:var(--grey);max-width:520px;line-height:1.8;font-weight:300}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(50px) rotateX(8deg);transform-origin:top center;transition:opacity .9s cubic-bezier(.4,0,.2,1),transform .9s cubic-bezier(.4,0,.2,1)}
+.reveal.on{opacity:1;transform:translateY(0) rotateX(0)}
+.reveal-l{opacity:0;transform:translateX(-60px);transition:opacity .9s ease,transform .9s ease}
+.reveal-l.on{opacity:1;transform:translateX(0)}
+.reveal-r{opacity:0;transform:translateX(60px);transition:opacity .9s ease,transform .9s ease}
+.reveal-r.on{opacity:1;transform:translateX(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* ── ABOUT ── */
+.about{background:linear-gradient(135deg,#0a0a0a 0%,#0f0f0f 100%)}
+.about::before{
+  content:'';position:absolute;top:0;right:0;
+  width:40%;height:100%;
+  background:linear-gradient(to left,rgba(200,16,46,.04),transparent);
+  pointer-events:none;
+}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.about-visual{position:relative;perspective:1000px}
+.about-card-3d{
+  position:relative;transform-style:preserve-3d;
+  transition:transform .1s ease;
+}
+.about-img{
+  width:100%;aspect-ratio:4/5;object-fit:cover;
+  border-radius:4px;filter:brightness(.8) contrast(1.2);
+  box-shadow:0 30px 80px rgba(0,0,0,.8),0 0 60px rgba(200,16,46,.1);
+}
+.about-frame{
+  position:absolute;top:-16px;right:-16px;bottom:16px;left:16px;
+  border:1px solid rgba(200,16,46,.4);border-radius:4px;z-index:-1;
+  animation:framePulse 3s ease infinite alternate;
+}
+@keyframes framePulse{from{box-shadow:0 0 0 rgba(200,16,46,0)}to{box-shadow:0 0 30px rgba(200,16,46,.2)}}
+.about-stat-float{
+  position:absolute;bottom:-24px;left:-24px;
+  background:var(--red);padding:22px 28px;border-radius:3px;
+  box-shadow:0 20px 60px rgba(200,16,46,.4);
+  transform:rotateZ(-2deg);
+  transition:transform .3s;
+}
+.about-stat-float:hover{transform:rotateZ(0)}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--white);line-height:1}
+.stat-lbl{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.about-content{}
+.about-highlights{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.5rem}
+.hl-card{
+  background:rgba(255,255,255,.025);
+  border:1px solid var(--border);border-left:2px solid var(--red);
+  padding:18px;border-radius:2px;
+  transition:all .4s ease;transform-style:preserve-3d;
+  position:relative;overflow:hidden;
+}
+.hl-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(200,16,46,.08),transparent);
+  opacity:0;transition:opacity .4s;
+}
+.hl-card:hover{
+  transform:translateY(-6px) rotateX(5deg);
+  border-color:rgba(200,16,46,.5);
+  box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 30px rgba(200,16,46,.1);
+}
+.hl-card:hover::before{opacity:1}
+.hl-icon{font-size:1.3rem;margin-bottom:8px}
+.hl-title{font-family:'Barlow Condensed',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--white);margin-bottom:4px}
+.hl-text{font-size:.78rem;color:var(--grey);line-height:1.5}
+
+/* ── RESULTS ── */
+.results{background:var(--black);overflow:hidden}
+.results-header{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:flex-end;margin-bottom:4rem}
+.results-quote{
+  font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;
+  font-style:italic;color:var(--grey);letter-spacing:1px;
+  border-left:2px solid var(--red);padding-left:1.5rem;line-height:1.8;
+}
+.results-3d-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+  perspective:1500px;
+}
+.result-card-3d{
+  position:relative;aspect-ratio:3/4;overflow:hidden;cursor:pointer;
+  transform-style:preserve-3d;
+  transition:transform .5s cubic-bezier(.4,0,.2,1);
+}
+.result-card-3d:hover{transform:scale(1.03) rotateY(-3deg) rotateX(3deg);z-index:10}
+.rc-bg{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+  transition:transform .6s ease;filter:brightness(.55) contrast(1.3) saturate(.8);
+}
+.result-card-3d:hover .rc-bg{transform:scale(1.08)}
+.rc-gradient{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(5,5,5,1) 0%,rgba(5,5,5,.4) 40%,rgba(200,16,46,.1) 100%);
+}
+.rc-content{position:absolute;bottom:0;left:0;right:0;padding:1.5rem;transform:translateY(10px);transition:transform .4s}
+.result-card-3d:hover .rc-content{transform:translateY(0)}
+.rc-tag{
+  display:inline-block;background:var(--red);color:var(--white);
+  font-family:'Barlow Condensed',sans-serif;font-size:.6rem;
+  letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border-radius:1px;margin-bottom:8px;
+}
+.rc-name{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:2px;line-height:1;color:var(--white);margin-bottom:4px}
+.rc-desc{font-size:.78rem;color:var(--lgrey);font-weight:300}
+.rc-shine{
+  position:absolute;inset:0;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.08) 50%,transparent 60%);
+  transform:translateX(-100%);transition:transform .5s;
+}
+.result-card-3d:hover .rc-shine{transform:translateX(100%)}
+.stats-band{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  margin-top:3px;background:var(--card);
+}
+.stat-cell{
+  padding:2rem;text-align:center;
+  border-right:1px solid var(--border);
+  position:relative;overflow:hidden;
+  transition:background .3s;
+}
+.stat-cell:last-child{border-right:none}
+.stat-cell::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--red),transparent);
+  transform:scaleX(0);transition:transform .4s;
+}
+.stat-cell:hover{background:rgba(200,16,46,.04)}
+.stat-cell:hover::before{transform:scaleX(1)}
+.sn{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:var(--red);letter-spacing:2px;line-height:1;display:block}
+.sl{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--grey);margin-top:4px;display:block}
+
+/* ── PROGRAMS ── */
+.programs{background:linear-gradient(180deg,#0a0a0a 0%,#0d0d0d 100%)}
+.programs-3d-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1.5rem;margin-top:3rem;perspective:1200px;
+}
+.prog-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:4px;padding:2.5rem 2rem;
+  position:relative;overflow:hidden;cursor:pointer;
+  transform-style:preserve-3d;
+  transition:transform .4s cubic-bezier(.4,0,.2,1),box-shadow .4s,border-color .4s;
+}
+.prog-card::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(200,16,46,.06),transparent);
+  opacity:0;transition:opacity .4s;
+}
+.prog-card:hover{
+  transform:translateY(-12px) rotateX(5deg) rotateY(-2deg);
+  box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 50px rgba(200,16,46,.15);
+  border-color:rgba(200,16,46,.4);
+}
+.prog-card:hover::after{opacity:1}
+.prog-glow{
+  position:absolute;top:-40%;left:50%;transform:translateX(-50%);
+  width:200px;height:200px;
+  background:radial-gradient(circle,rgba(200,16,46,.2) 0%,transparent 70%);
+  opacity:0;transition:opacity .4s;pointer-events:none;
+}
+.prog-card:hover .prog-glow{opacity:1}
+.prog-num{
+  position:absolute;top:1.5rem;right:1.5rem;
+  font-family:'Bebas Neue',sans-serif;font-size:4rem;
+  color:rgba(200,16,46,.08);letter-spacing:2px;line-height:1;
+  transition:color .4s;
+}
+.prog-card:hover .prog-num{color:rgba(200,16,46,.15)}
+.prog-icon{
+  width:52px;height:52px;
+  background:rgba(200,16,46,.1);border:1px solid rgba(200,16,46,.2);
+  border-radius:3px;display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;margin-bottom:1.5rem;
+  transition:all .4s;
+}
+.prog-card:hover .prog-icon{background:rgba(200,16,46,.2);transform:rotateY(360deg)}
+.prog-title{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:1.5px;color:var(--white);margin-bottom:.75rem;line-height:1.1}
+.prog-desc{font-size:.82rem;color:var(--grey);line-height:1.7;margin-bottom:1.5rem}
+.prog-cta{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:'Barlow Condensed',sans-serif;font-size:.78rem;
+  letter-spacing:2px;text-transform:uppercase;color:var(--red);
+  text-decoration:none;transition:gap .3s;
+}
+.prog-card:hover .prog-cta{gap:12px}
+.prog-bar{
+  position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--red),var(--red2));
+  transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.4,0,.2,1);
+}
+.prog-card:hover .prog-bar{transform:scaleX(1)}
+
+/* ── WHY ── */
+.why{background:var(--black);overflow:hidden}
+.why-bg-text{
+  position:absolute;bottom:-5%;right:-3%;
+  font-family:'Bebas Neue',sans-serif;font-size:25vw;
+  color:rgba(255,255,255,.015);letter-spacing:10px;
+  line-height:1;pointer-events:none;user-select:none;white-space:nowrap;
+}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-top:2rem}
+.why-feats{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.feat-box{
+  padding:1.5rem;
+  background:rgba(255,255,255,.02);
+  border:1px solid var(--border);border-radius:3px;
+  transition:all .4s;cursor:default;
+  position:relative;overflow:hidden;
+}
+.feat-box::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 0%,rgba(200,16,46,.15),transparent 70%);
+  opacity:0;transition:opacity .4s;
+}
+.feat-box:hover{
+  transform:translateY(-8px) rotateX(6deg);
+  border-color:rgba(200,16,46,.3);
+  box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 30px rgba(200,16,46,.1);
+}
+.feat-box:hover::before{opacity:1}
+.feat-icon{font-size:1.8rem;margin-bottom:.8rem;display:block;transition:transform .4s}
+.feat-box:hover .feat-icon{transform:scale(1.2) rotateZ(-5deg)}
+.feat-title{font-family:'Barlow Condensed',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--white);margin-bottom:6px}
+.feat-text{font-size:.78rem;color:var(--grey);line-height:1.6}
+.why-visual{position:relative}
+.why-img{
+  width:100%;aspect-ratio:4/5;object-fit:cover;
+  filter:brightness(.65) contrast(1.2);border-radius:4px;
+  box-shadow:0 40px 100px rgba(0,0,0,.7);
+  transition:filter .5s;
+}
+.why-visual:hover .why-img{filter:brightness(.75) contrast(1.2)}
+.why-chip{
+  position:absolute;bottom:-1px;right:-1px;
+  background:var(--red);padding:2rem;border-radius:3px 0 4px 0;
+  max-width:220px;
+  box-shadow:0 10px 40px rgba(200,16,46,.4);
+}
+.why-chip-title{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:2px;color:var(--white);margin-bottom:6px}
+.why-chip-sub{font-size:.75rem;color:rgba(255,255,255,.8);line-height:1.5}
+
+/* ── COACH ── */
+.coach{background:linear-gradient(135deg,#0a0a0a,#0d0d0d)}
+.coach-grid{display:grid;grid-template-columns:5fr 7fr;gap:5rem;align-items:center}
+.coach-visual{position:relative;perspective:1000px}
+.coach-img-wrap{
+  transition:transform .1s ease;
+  transform-style:preserve-3d;
+}
+.coach-img{
+  width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top center;
+  filter:brightness(.75) contrast(1.15);border-radius:4px;
+  box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 60px rgba(200,16,46,.08);
+}
+.coach-decor-ring{
+  position:absolute;top:-20px;left:-20px;
+  width:100px;height:100px;
+  border:1px solid rgba(200,16,46,.3);border-radius:3px;
+  animation:ringPulse 3s ease infinite;pointer-events:none;
+}
+@keyframes ringPulse{0%,100%{box-shadow:0 0 0 rgba(200,16,46,0);opacity:.4}50%{box-shadow:0 0 20px rgba(200,16,46,.3);opacity:.8}}
+.coach-stat-card{
+  position:absolute;bottom:30px;right:-20px;
+  background:rgba(10,10,10,.95);border:1px solid rgba(200,16,46,.3);
+  padding:1.2rem 1.6rem;border-radius:3px;min-width:150px;
+  backdrop-filter:blur(20px);
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+  animation:floatCard 4s ease-in-out infinite;
+}
+@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.cs-num{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--red);line-height:1}
+.cs-lbl{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--grey)}
+.coach-role{font-family:'Barlow Condensed',sans-serif;font-size:.82rem;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:1.5rem}
+.coach-bio{font-size:.9rem;color:var(--grey);line-height:1.9;margin-bottom:1.8rem;font-weight:300}
+.coach-stats{display:flex;gap:2rem;margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid var(--border)}
+.cs2-num{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--red);letter-spacing:1px;line-height:1}
+.cs2-lbl{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--grey)}
+.coach-tags{display:flex;flex-wrap:wrap;gap:8px}
+.ctag{
+  background:rgba(200,16,46,.07);border:1px solid rgba(200,16,46,.2);
+  color:var(--lgrey);font-family:'Barlow Condensed',sans-serif;
+  font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:1px;
+  transition:all .3s;
+}
+.ctag:hover{background:rgba(200,16,46,.15);border-color:rgba(200,16,46,.5);color:var(--white)}
+
+/* ── TESTIMONIALS ── */
+.testi{background:var(--black)}
+.testi-carousel{position:relative;overflow:hidden;margin-top:3rem}
+.testi-track{display:flex;gap:1.5rem;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.testi-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:4px;padding:2.5rem;
+  flex:0 0 calc(33.333% - 1rem);min-width:280px;
+  position:relative;overflow:hidden;
+  transition:all .4s ease;transform-style:preserve-3d;
+}
+.testi-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(200,16,46,.06),transparent);
+  opacity:0;transition:opacity .4s;
+}
+.testi-card:hover{
+  transform:translateY(-10px) rotateX(3deg);
+  border-color:rgba(200,16,46,.3);
+  box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 40px rgba(200,16,46,.1);
+}
+.testi-card:hover::before{opacity:1}
+.testi-quote-mark{
+  position:absolute;top:1.5rem;right:1.5rem;
+  font-family:'Bebas Neue',sans-serif;font-size:5rem;
+  color:rgba(200,16,46,.15);line-height:.8;
+}
+.testi-stars{color:#f5c518;letter-spacing:2px;margin-bottom:1rem;font-size:.9rem}
+.testi-text{font-size:.88rem;color:var(--lgrey);line-height:1.8;font-weight:300;font-style:italic;margin-bottom:1.5rem}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-av{
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,var(--red),var(--red2));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;font-size:1.2rem;
+  box-shadow:0 4px 15px rgba(200,16,46,.3);flex-shrink:0;
+}
+.testi-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:1px;text-transform:uppercase;color:var(--white)}
+.testi-meta{font-size:.75rem;color:var(--grey)}
+.testi-controls{display:flex;align-items:center;gap:1rem;margin-top:2.5rem}
+.sl-btn{
+  width:48px;height:48px;
+  background:rgba(255,255,255,.04);border:1px solid var(--border);
+  border-radius:2px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .3s;color:var(--white);font-size:1rem;
+}
+.sl-btn:hover{background:var(--red);border-color:var(--red);transform:scale(1.05)}
+.sl-dots{display:flex;gap:6px;margin-left:auto}
+.sl-dot{width:6px;height:6px;border-radius:50%;background:var(--grey);transition:all .3s;cursor:pointer}
+.sl-dot.active{background:var(--red);width:24px;border-radius:3px}
+
+/* ── GALLERY ── */
+.gallery{background:#090909;padding-bottom:0}
+.gallery-3d{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  grid-template-rows:repeat(2,280px);gap:3px;margin-top:3rem;
+  perspective:1000px;
+}
+.gal-item{
+  position:relative;overflow:hidden;cursor:pointer;
+  transform-style:preserve-3d;
+  transition:transform .5s cubic-bezier(.4,0,.2,1),z-index 0s;
+}
+.gal-item:nth-child(1){grid-column:span 2}
+.gal-item:nth-child(4){grid-column:span 2}
+.gal-item:hover{transform:scale(1.04) rotateX(3deg) rotateY(-2deg);z-index:10;box-shadow:0 30px 80px rgba(0,0,0,.8)}
+.gal-img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .6s ease;
+  filter:brightness(.65) contrast(1.1) saturate(.9);
+}
+.gal-item:hover .gal-img{transform:scale(1.1);filter:brightness(.8) contrast(1.2) saturate(1)}
+.gal-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(200,16,46,.7) 0%,transparent 60%);
+  opacity:0;transition:opacity .4s;
+}
+.gal-item:hover .gal-overlay{opacity:1}
+.gal-lbl{
+  position:absolute;bottom:1.2rem;left:1.2rem;
+  font-family:'Barlow Condensed',sans-serif;font-size:.82rem;
+  letter-spacing:2px;text-transform:uppercase;color:var(--white);
+  opacity:0;transform:translateY(12px);transition:all .4s;
+}
+.gal-item:hover .gal-lbl{opacity:1;transform:translateY(0)}
+.gal-shine{
+  position:absolute;inset:0;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.06) 50%,transparent 60%);
+  transform:translateX(-100%);transition:transform .5s;
+}
+.gal-item:hover .gal-shine{transform:translateX(100%)}
+
+/* ── CTA ── */
+.cta-sec{
+  padding:130px 5vw;background:var(--black);
+  position:relative;overflow:hidden;text-align:center;
+}
+.cta-bg-anim{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(200,16,46,.1) 0%,transparent 70%);
+  animation:ctaPulse 4s ease-in-out infinite alternate;
+}
+@keyframes ctaPulse{from{transform:scale(1);opacity:.6}to{transform:scale(1.3);opacity:1}}
+.cta-grid-overlay{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.cta-content{position:relative;z-index:2}
+.cta-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3.5rem,8vw,7rem);
+  letter-spacing:4px;color:var(--white);line-height:.95;margin-bottom:1.5rem;
+}
+.cta-title span{color:var(--red);text-shadow:0 0 80px rgba(200,16,46,.5)}
+.cta-sub{font-size:1rem;color:var(--grey);max-width:520px;margin:0 auto 2.5rem;line-height:1.8;font-weight:300}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-wa{
+  display:inline-flex;align-items:center;gap:10px;
+  background:#25d366;color:var(--white);
+  padding:15px 36px;font-family:'Barlow Condensed',sans-serif;
+  font-size:.95rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  text-decoration:none;border-radius:2px;transition:all .3s;
+}
+.btn-wa:hover{background:#1dbd5c;transform:translateY(-3px);box-shadow:0 10px 30px rgba(37,211,102,.35)}
+
+/* ── CONTACT ── */
+.contact{background:linear-gradient(135deg,#0a0a0a,#0d0d0d)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;align-items:start}
+.contact-blocks{display:flex;flex-direction:column;gap:1.2rem;margin-top:2rem}
+.cb{
+  display:flex;gap:1rem;padding:1.5rem;
+  background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:3px;
+  transition:all .4s;cursor:default;
+}
+.cb:hover{border-color:rgba(200,16,46,.3);transform:translateX(8px);background:rgba(200,16,46,.03)}
+.cb-icon{
+  width:44px;height:44px;background:rgba(200,16,46,.1);border-radius:2px;
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;
+}
+.cb-title{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+.cb-val{font-size:.88rem;color:var(--lgrey);line-height:1.5}
+.cb-val a{color:inherit;text-decoration:none;transition:color .3s}
+.cb-val a:hover{color:var(--white)}
+.contact-btns{display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap}
+.map-wrap{border-radius:4px;overflow:hidden;border:1px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.map-wrap iframe{width:100%;height:380px;filter:grayscale(80%) invert(1) contrast(.8);border:none;display:block}
+
+/* ── FOOTER ── */
+.footer{background:#030303;border-top:1px solid var(--border);padding:60px 5vw 36px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand{}
+.fb-name{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:3px;color:var(--white)}
+.fb-name span{color:var(--red)}
+.fb-tag{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--grey);margin:.4rem 0 1.2rem}
+.fb-text{font-size:.8rem;color:var(--grey);line-height:1.8;max-width:240px}
+.footer-socials{display:flex;gap:.6rem;margin-top:1.5rem}
+.fs{
+  width:36px;height:36px;background:rgba(255,255,255,.04);border:1px solid var(--border);
+  border-radius:2px;display:flex;align-items:center;justify-content:center;
+  font-size:.9rem;cursor:pointer;transition:all .3s;text-decoration:none;color:var(--grey);
+}
+.fs:hover{background:var(--red);border-color:var(--red);color:var(--white);transform:translateY(-3px)}
+.fc-title{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--white);margin-bottom:1.2rem}
+.footer-links{list-style:none}
+.footer-links li{margin-bottom:.55rem}
+.footer-links a{font-size:.82rem;color:var(--grey);text-decoration:none;transition:color .3s;display:inline-flex;align-items:center;gap:6px}
+.footer-links a::before{content:'›';color:var(--red);opacity:0;transition:opacity .3s,transform .3s;transform:translateX(-4px)}
+.footer-links a:hover{color:var(--white)}
+.footer-links a:hover::before{opacity:1;transform:translateX(0)}
+.footer-bottom{
+  border-top:1px solid var(--border);padding-top:1.5rem;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+}
+.fb-copy{font-size:.75rem;color:var(--grey)}
+.fb-copy span{color:var(--red)}
+.fb-tagline{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--grey)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .results-3d-grid{grid-template-columns:repeat(2,1fr)}
+  .results-3d-grid .result-card-3d:nth-child(3){display:none}
+  .about-grid,.why-grid,.coach-grid{grid-template-columns:1fr;gap:3rem}
+  .about-visual,.why-visual{max-width:480px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
+  .contact-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .section{padding:70px 6vw}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  #cursor,#cursor-ring{display:none}
+  body{cursor:auto}
+  .hero-content{padding-top:100px}
+  .results-3d-grid{grid-template-columns:1fr}
+  .results-3d-grid .result-card-3d:nth-child(3){display:block}
+  .stats-band{grid-template-columns:repeat(2,1fr)}
+  .programs-3d-grid{grid-template-columns:1fr}
+  .why-feats{grid-template-columns:1fr}
+  .gallery-3d{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gal-item{grid-column:span 1!important;height:180px}
+  .testi-track{flex-direction:column;transform:none!important}
+  .testi-card{flex:none;min-width:unset}
+  .footer-grid{grid-template-columns:1fr;gap:2rem}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .about-highlights{grid-template-columns:1fr}
+  .results-header{grid-template-columns:1fr}
+  .cta-btns{flex-direction:column;align-items:center}
+  .hero-btns{flex-direction:column;align-items:flex-start}
+  .coach-stats{flex-wrap:wrap}
+  .contact-btns{flex-direction:column}
+}
+@media(max-width:480px){
+  .hero-title{font-size:3.5rem}
+  .sec-title{font-size:2.2rem}
+  .stats-band{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">COACH <span>MOHAN'S</span></div>
+  <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+  <div class="loader-percent" id="loaderPct">0%</div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div>
+    <div class="nav-logo-main">COACH <span>MOHAN'S</span></div>
+    <div class="nav-logo-sub">Fitness & Lifestyle Studio · Coimbatore</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#coach">Coach</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Free Trial</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#programs" onclick="toggleMenu()">Programs</a>
+  <a href="#results" onclick="toggleMenu()">Results</a>
+  <a href="#coach" onclick="toggleMenu()">Coach</a>
+  <a href="#testimonials" onclick="toggleMenu()">Reviews</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-bg-img"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-scan"></div>
+
+  <div class="hero-content">
+    <div class="hero-overline"><span class="hero-overline-line"></span>Vadavalli, Coimbatore</div>
+    <h1 class="hero-title">
+      <span class="line">TRANSFORM</span>
+      <span class="line">YOUR <span class="accent">BODY.</span></span>
+      <span class="line">TRANSFORM</span>
+      <span class="line">YOUR <span class="accent">LIFE.</span></span>
+    </h1>
+    <p class="hero-sub">Elite coaching, real body transformation, and a motivating fitness environment designed for men and women in Vadavalli, Coimbatore.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-p">▶ Start Your Transformation</a>
+      <a href="tel:8807404491" class="btn-s">📞 Book Free Trial</a>
+    </div>
+    <div class="hero-badges">
+      <div class="hero-badge"><span class="badge-icon">★</span><span class="badge-txt">4.8 Google Rated</span></div>
+      <div class="hero-badge"><span class="badge-icon">⚡</span><span class="badge-txt">Men & Women Coaching</span></div>
+      <div class="hero-badge"><span class="badge-icon">🏆</span><span class="badge-txt">Body Transformation Focus</span></div>
+    </div>
+  </div>
+
+  <div class="hero-scroll-cue">
+    <div class="scroll-mouse"><div class="scroll-dot"></div></div>
+    <div class="scroll-txt">Scroll</div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-track">
+    <div class="trust-item"><span class="t-icon">★</span><span class="t-txt">4.8 Google Rating</span></div>
+    <div class="trust-item"><span class="t-icon">⚡</span><span class="t-txt">Transformation Focused Coaching</span></div>
+    <div class="trust-item"><span class="t-icon">👥</span><span class="t-txt">Men & Women Training</span></div>
+    <div class="trust-item"><span class="t-icon">🏆</span><span class="t-txt">Real Client Results</span></div>
+    <div class="trust-item"><span class="t-icon">📍</span><span class="t-txt">Vadavalli, Coimbatore</span></div>
+    <div class="trust-item"><span class="t-icon">💪</span><span class="t-txt">Expert Personal Coaching</span></div>
+    <div class="trust-item"><span class="t-icon">🔥</span><span class="t-txt">500+ Transformations</span></div>
+    <!-- duplicate -->
+    <div class="trust-item"><span class="t-icon">★</span><span class="t-txt">4.8 Google Rating</span></div>
+    <div class="trust-item"><span class="t-icon">⚡</span><span class="t-txt">Transformation Focused Coaching</span></div>
+    <div class="trust-item"><span class="t-icon">👥</span><span class="t-txt">Men & Women Training</span></div>
+    <div class="trust-item"><span class="t-icon">🏆</span><span class="t-txt">Real Client Results</span></div>
+    <div class="trust-item"><span class="t-icon">📍</span><span class="t-txt">Vadavalli, Coimbatore</span></div>
+    <div class="trust-item"><span class="t-icon">💪</span><span class="t-txt">Expert Personal Coaching</span></div>
+    <div class="trust-item"><span class="t-icon">🔥</span><span class="t-txt">500+ Transformations</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal-l">
+      <div class="about-card-3d" id="aboutCard">
+        <img class="about-img" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80" alt="Coach Mohan Studio" loading="lazy">
+        <div class="about-frame"></div>
+        <div class="about-stat-float">
+          <div class="stat-num">500+</div>
+          <div class="stat-lbl">Lives Transformed</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal-r">
+      <div class="sec-label">Our Story</div>
+      <h2 class="sec-title">MORE THAN A GYM.<br>A <span>TRANSFORMATION</span> STUDIO.</h2>
+      <p class="sec-sub">Coach Mohan's Fitness & Lifestyle Studio was built with one mission: to help every client achieve lasting transformation. We go beyond workouts — we change habits, mindsets, and lifestyles through structured coaching, expert guidance, and a culture that celebrates progress.</p>
+      <p style="margin-top:1rem;font-size:.85rem;color:var(--grey);line-height:1.8;">Located in the heart of Vadavalli, Coimbatore, our studio is a sanctuary for those who are serious about changing their bodies and their lives. Whether your goal is weight loss, body transformation, or building strength — this is where your journey begins.</p>
+      <div class="about-highlights">
+        <div class="hl-card reveal d1">
+          <div class="hl-icon">🎯</div>
+          <div class="hl-title">Transformation Focus</div>
+          <div class="hl-text">Every program built around real, measurable results.</div>
+        </div>
+        <div class="hl-card reveal d2">
+          <div class="hl-icon">🤝</div>
+          <div class="hl-title">Personal Guidance</div>
+          <div class="hl-text">One-on-one attention for every member, every session.</div>
+        </div>
+        <div class="hl-card reveal d3">
+          <div class="hl-icon">🔥</div>
+          <div class="hl-title">Motivating Culture</div>
+          <div class="hl-text">An environment that pushes you to show up and grow.</div>
+        </div>
+        <div class="hl-card reveal d4">
+          <div class="hl-icon">👥</div>
+          <div class="hl-title">Men & Women</div>
+          <div class="hl-text">Inclusive, dedicated coaching for all fitness levels.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="section results" id="results">
+  <div class="results-header">
+    <div class="reveal">
+      <div class="sec-label">Transformation Showcase</div>
+      <h2 class="sec-title">REAL PEOPLE.<br><span>REAL RESULTS.</span></h2>
+    </div>
+    <div class="results-quote reveal d2">"Real progress.<br>Real discipline.<br>Real results."</div>
+  </div>
+  <div class="results-3d-grid">
+    <div class="result-card-3d reveal">
+      <div class="rc-bg" style="background-image:url('https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800&q=80')"></div>
+      <div class="rc-gradient"></div>
+      <div class="rc-shine"></div>
+      <div class="rc-content">
+        <span class="rc-tag">Weight Loss</span>
+        <div class="rc-name">ARUN K.</div>
+        <div class="rc-desc">18 kg lost in 4 months — full body recomposition</div>
+      </div>
+    </div>
+    <div class="result-card-3d reveal d2">
+      <div class="rc-bg" style="background-image:url('https://images.unsplash.com/photo-1549476464-37392f717541?w=800&q=80')"></div>
+      <div class="rc-gradient"></div>
+      <div class="rc-shine"></div>
+      <div class="rc-content">
+        <span class="rc-tag">Body Transformation</span>
+        <div class="rc-name">PRIYA S.</div>
+        <div class="rc-desc">Post-pregnancy transformation — 14 kg down in 5 months</div>
+      </div>
+    </div>
+    <div class="result-card-3d reveal d3">
+      <div class="rc-bg" style="background-image:url('https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=800&q=80')"></div>
+      <div class="rc-gradient"></div>
+      <div class="rc-shine"></div>
+      <div class="rc-content">
+        <span class="rc-tag">Strength & Fitness</span>
+        <div class="rc-name">KARTHIK R.</div>
+        <div class="rc-desc">From zero fitness to peak performance in 6 months</div>
+      </div>
+    </div>
+  </div>
+  <div class="stats-band reveal">
+    <div class="stat-cell"><span class="sn" data-target="500">0</span><span class="sl">Transformations</span></div>
+    <div class="stat-cell"><span class="sn">4.8★</span><span class="sl">Google Rating</span></div>
+    <div class="stat-cell"><span class="sn" data-target="5">0</span><span class="sl">Years Experience</span></div>
+    <div class="stat-cell"><span class="sn">100%</span><span class="sl">Commitment</span></div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="section programs" id="programs">
+  <div class="reveal">
+    <div class="sec-label">What We Offer</div>
+    <h2 class="sec-title">PROGRAMS BUILT<br>FOR <span>YOUR GOALS.</span></h2>
+    <p class="sec-sub">Every program at Coach Mohan's Studio is carefully structured to deliver visible, lasting results — not just short-term fixes.</p>
+  </div>
+  <div class="programs-3d-grid">
+    <div class="prog-card reveal">
+      <div class="prog-glow"></div>
+      <div class="prog-num">01</div>
+      <div class="prog-icon">⚡</div>
+      <div class="prog-title">Weight Loss Coaching</div>
+      <p class="prog-desc">A science-backed, structured approach to fat loss that combines smart training, nutrition guidance, and lifestyle coaching for sustainable results.</p>
+      <a href="#contact" class="prog-cta">Enquire Now →</a>
+      <div class="prog-bar"></div>
+    </div>
+    <div class="prog-card reveal d1">
+      <div class="prog-glow"></div>
+      <div class="prog-num">02</div>
+      <div class="prog-icon">🔥</div>
+      <div class="prog-title">Body Transformation Program</div>
+      <p class="prog-desc">A complete physique overhaul — from body composition to strength and aesthetics. For those ready to fully commit to a new version of themselves.</p>
+      <a href="#contact" class="prog-cta">Enquire Now →</a>
+      <div class="prog-bar"></div>
+    </div>
+    <div class="prog-card reveal d2">
+      <div class="prog-glow"></div>
+      <div class="prog-num">03</div>
+      <div class="prog-icon">💪</div>
+      <div class="prog-title">Strength & Fitness Training</div>
+      <p class="prog-desc">Build real functional strength, improve stamina, and develop athletic performance with progressive training tailored to your current fitness level.</p>
+      <a href="#contact" class="prog-cta">Enquire Now →</a>
+      <div class="prog-bar"></div>
+    </div>
+    <div class="prog-card reveal d3">
+      <div class="prog-glow"></div>
+      <div class="prog-num">04</div>
+      <div class="prog-icon">👥</div>
+      <div class="prog-title">Men & Women Coaching</div>
+      <p class="prog-desc">Specialized training approaches for both men and women — addressing unique physiological needs, goals, and progression pathways for best results.</p>
+      <a href="#contact" class="prog-cta">Enquire Now →</a>
+      <div class="prog-bar"></div>
+    </div>
+    <div class="prog-card reveal d4">
+      <div class="prog-glow"></div>
+      <div class="prog-num">05</div>
+      <div class="prog-icon">🌟</div>
+      <div class="prog-title">Personal Guidance & Support</div>
+      <p class="prog-desc">One-on-one coaching sessions with Coach Mohan — personalized planning, weekly check-ins, and continuous support to keep your transformation on track.</p>
+      <a href="#contact" class="prog-cta">Enquire Now →</a>
+      <div class="prog-bar"></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="section why" id="why">
+  <div class="why-bg-text">WHY</div>
+  <div class="reveal">
+    <div class="sec-label">Why Choose Us</div>
+    <h2 class="sec-title">THE DIFFERENCE<br>IS IN THE <span>DETAILS.</span></h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-feats reveal">
+      <div class="feat-box d1"><span class="feat-icon">🎯</span><div class="feat-title">Result-Oriented Training</div><p class="feat-text">Every workout is purposeful. No fluff, no filler — just structured training that moves you toward your goal.</p></div>
+      <div class="feat-box d2"><span class="feat-icon">🔬</span><div class="feat-title">Expert Coaching</div><p class="feat-text">Coach Mohan brings hands-on expertise and a deep understanding of body transformation science.</p></div>
+      <div class="feat-box d3"><span class="feat-icon">🤝</span><div class="feat-title">Personalized Attention</div><p class="feat-text">You're never just a number here. Every member receives focused, individualized coaching guidance.</p></div>
+      <div class="feat-box d4"><span class="feat-icon">🌱</span><div class="feat-title">Supportive Culture</div><p class="feat-text">A genuinely motivating environment where progress is celebrated and challenges are met with encouragement.</p></div>
+      <div class="feat-box d5"><span class="feat-icon">📊</span><div class="feat-title">Progress Tracking</div><p class="feat-text">Regular assessments to ensure you're always moving forward, with adjustments when needed.</p></div>
+      <div class="feat-box d1"><span class="feat-icon">🏡</span><div class="feat-title">Lifestyle Focused</div><p class="feat-text">We coach the whole lifestyle — not just workouts — for transformation that lasts beyond the gym.</p></div>
+    </div>
+    <div class="why-visual reveal-r">
+      <img class="why-img" src="https://images.unsplash.com/photo-1534367507873-d2d7e24c797f?w=800&q=80" alt="Premium Training" loading="lazy">
+      <div class="why-chip">
+        <div class="why-chip-title">TRANSFORM YOUR LIFE</div>
+        <div class="why-chip-sub">Premium coaching. Real results. Vadavalli's finest fitness studio.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COACH -->
+<section class="section coach" id="coach">
+  <div class="coach-grid">
+    <div class="coach-visual reveal-l">
+      <div class="coach-img-wrap" id="coachCard">
+        <img class="coach-img" src="https://images.unsplash.com/photo-1571388208497-71bedc66e932?w=800&q=80" alt="Coach Mohan" loading="lazy">
+        <div class="coach-decor-ring"></div>
+        <div class="coach-stat-card">
+          <div class="cs-num">5+</div>
+          <div class="cs-lbl">Years of Expert Coaching</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal-r">
+      <div class="sec-label">The Coach</div>
+      <h2 class="sec-title" style="font-size:clamp(2rem,4vw,4rem)">MEET THE COACH<br>BEHIND THE<br><span>TRANSFORMATIONS.</span></h2>
+      <div class="coach-role">Certified Fitness Coach & Transformation Mentor</div>
+      <p class="coach-bio">Coach Mohan is not just a trainer — he is a transformation mentor who has guided hundreds of individuals in Coimbatore toward healthier, stronger, and more confident lives. His approach blends structured discipline with genuine care, creating an environment where clients feel motivated, supported, and accountable.</p>
+      <p class="coach-bio">With deep expertise in body transformation, weight management, and lifestyle coaching, Coach Mohan designs programs that work — not just in the gym, but in real life. Every client journey is personal, and Coach Mohan treats it that way.</p>
+      <div class="coach-stats">
+        <div><div class="cs2-num">500+</div><div class="cs2-lbl">Clients Coached</div></div>
+        <div><div class="cs2-num">5+</div><div class="cs2-lbl">Years Experience</div></div>
+        <div><div class="cs2-num">4.8★</div><div class="cs2-lbl">Google Rating</div></div>
+      </div>
+      <div class="coach-tags">
+        <span class="ctag">Weight Loss Expert</span>
+        <span class="ctag">Body Transformation</span>
+        <span class="ctag">Lifestyle Coach</span>
+        <span class="ctag">Men & Women Training</span>
+        <span class="ctag">Strength Training</span>
+        <span class="ctag">Nutrition Guidance</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testi" id="testimonials">
+  <div class="reveal">
+    <div class="sec-label">Client Reviews</div>
+    <h2 class="sec-title">WHAT OUR<br><span>CLIENTS SAY.</span></h2>
+  </div>
+  <div class="testi-carousel">
+    <div class="testi-track" id="testiTrack">
+      <div class="testi-card reveal">
+        <div class="testi-quote-mark">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Coach Mohan's studio completely changed how I look at fitness. The environment is motivating, the coaching is genuine, and I finally achieved the transformation I'd been trying for years. Lost 16 kg in just over 4 months and I feel stronger than ever."</p>
+        <div class="testi-author"><div class="testi-av">A</div><div><div class="testi-name">Arun Kumar</div><div class="testi-meta">Weight Loss Program · Coimbatore</div></div></div>
+      </div>
+      <div class="testi-card reveal d2">
+        <div class="testi-quote-mark">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"As a woman, I was nervous about joining a gym. But the team here is so welcoming and professional. Coach Mohan designed a program specifically for my goals and always checked in on my progress. Best decision I've made for my health."</p>
+        <div class="testi-author"><div class="testi-av">P</div><div><div class="testi-name">Priya Subramanian</div><div class="testi-meta">Body Transformation · Vadavalli</div></div></div>
+      </div>
+      <div class="testi-card reveal d3">
+        <div class="testi-quote-mark">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The trainers here make every session worth it. There's no generic routine — everything is tailored to you. The atmosphere pushes you to work harder and the results speak for themselves. Highly recommend Coach Mohan's to anyone serious about fitness."</p>
+        <div class="testi-author"><div class="testi-av">K</div><div><div class="testi-name">Karthik Rajendran</div><div class="testi-meta">Strength Training · Coimbatore</div></div></div>
+      </div>
+      <div class="testi-card reveal d4">
+        <div class="testi-quote-mark">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I've tried multiple gyms before but this place is different. The personal attention, the structured program, and the motivating culture — everything is on another level. Coach Mohan genuinely cares about your transformation."</p>
+        <div class="testi-author"><div class="testi-av">S</div><div><div class="testi-name">Selvi Murugan</div><div class="testi-meta">Weight Loss Program · Coimbatore</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="testi-controls">
+    <button class="sl-btn" onclick="slide(-1)">←</button>
+    <button class="sl-btn" onclick="slide(1)">→</button>
+    <div class="sl-dots">
+      <div class="sl-dot active" onclick="goSlide(0)"></div>
+      <div class="sl-dot" onclick="goSlide(1)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section gallery" id="gallery">
+  <div class="reveal">
+    <div class="sec-label">Studio Experience</div>
+    <h2 class="sec-title">INSIDE OUR<br><span>STUDIO.</span></h2>
+  </div>
+  <div class="gallery-3d">
+    <div class="gal-item reveal"><img class="gal-img" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1000&q=80" alt="Main Floor" loading="lazy"><div class="gal-overlay"></div><div class="gal-shine"></div><div class="gal-lbl">Main Training Floor</div></div>
+    <div class="gal-item reveal d1"><img class="gal-img" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&q=80" alt="Strength Zone" loading="lazy"><div class="gal-overlay"></div><div class="gal-shine"></div><div class="gal-lbl">Strength Zone</div></div>
+    <div class="gal-item reveal d2"><img class="gal-img" src="https://images.unsplash.com/photo-1571388208497-71bedc66e932?w=600&q=80" alt="Coaching" loading="lazy"><div class="gal-overlay"></div><div class="gal-shine"></div><div class="gal-lbl">Personal Coaching</div></div>
+    <div class="gal-item reveal d1"><img class="gal-img" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1000&q=80" alt="Cardio" loading="lazy"><div class="gal-overlay"></div><div class="gal-shine"></div><div class="gal-lbl">Cardio & Conditioning</div></div>
+    <div class="gal-item reveal d2"><img class="gal-img" src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=600&q=80" alt="Culture" loading="lazy"><div class="gal-overlay"></div><div class="gal-shine"></div><div class="gal-lbl">Training Culture</div></div>
+    <div class="gal-item reveal d3"><img class="gal-img" src="https://images.unsplash.com/photo-1549476464-37392f717541?w=600&q=80" alt="Results" loading="lazy"><div class="gal-overlay"></div><div class="gal-shine"></div><div class="gal-lbl">Real Transformations</div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec" id="cta">
+  <div class="cta-bg-anim"></div>
+  <div class="cta-grid-overlay"></div>
+  <div class="cta-content">
+    <div class="sec-label reveal" style="justify-content:center">Begin Today</div>
+    <h2 class="cta-title reveal">YOUR <span>TRANSFORMATION</span><br>STARTS HERE.</h2>
+    <p class="cta-sub reveal">Take the first step toward a stronger, healthier, more confident version of yourself with expert coaching at Coach Mohan's Fitness & Lifestyle Studio.</p>
+    <div class="cta-btns reveal">
+      <a href="#contact" class="btn-p">Book Your Free Trial</a>
+      <a href="tel:8807404491" class="btn-s">📞 Call Now</a>
+      <a href="https://wa.me/918807404491?text=Hi%20Coach%20Mohan%2C%20I%20am%20interested%20in%20joining%20the%20studio." target="_blank" class="btn-wa">💬 WhatsApp Enquiry</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="sec-label reveal">Find Us</div>
+      <h2 class="sec-title reveal">GET IN<br><span>TOUCH.</span></h2>
+      <div class="contact-blocks">
+        <div class="cb reveal"><div class="cb-icon">📍</div><div><div class="cb-title">Address</div><div class="cb-val">Marudhamalai Rd, Kalveerampalayam,<br>Coimbatore, Tamil Nadu 641046</div></div></div>
+        <div class="cb reveal d1"><div class="cb-icon">📞</div><div><div class="cb-title">Phone</div><div class="cb-val"><a href="tel:8807404491">88074 04491</a></div></div></div>
+        <div class="cb reveal d2"><div class="cb-icon">🕐</div><div><div class="cb-title">Studio Hours</div><div class="cb-val">Mon–Sat: 6:00 AM – 9:00 PM<br>Sunday: 7:00 AM – 12:00 PM</div></div></div>
+      </div>
+      <div class="contact-btns reveal">
+        <a href="tel:8807404491" class="btn-p">📞 Call Now</a>
+        <a href="https://wa.me/918807404491?text=Hi%20Coach%20Mohan%2C%20I%20want%20to%20book%20a%20free%20trial." target="_blank" class="btn-wa">💬 WhatsApp Us</a>
+      </div>
+    </div>
+    <div class="map-wrap reveal-r">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31336.00!2d76.9366!3d11.0334!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8576e3d25e8b3%3A0x1!2sVadavalli%2C%20Coimbatore%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1700000000000" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="fb-name">COACH <span>MOHAN'S</span></div>
+      <div class="fb-tag">Fitness & Lifestyle Studio · Vadavalli, Coimbatore</div>
+      <p class="fb-text">A premium transformation-focused gym for men and women. Real coaching, real results, real change.</p>
+      <div class="footer-socials">
+        <a href="#" class="fs" title="Instagram">📷</a>
+        <a href="#" class="fs" title="Facebook">📘</a>
+        <a href="https://wa.me/918807404491" class="fs" title="WhatsApp">💬</a>
+        <a href="tel:8807404491" class="fs" title="Call">📞</a>
+      </div>
+    </div>
+    <div>
+      <div class="fc-title">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#about">About Studio</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#coach">Meet the Coach</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fc-title">Programs</div>
+      <ul class="footer-links">
+        <li><a href="#programs">Weight Loss Coaching</a></li>
+        <li><a href="#programs">Body Transformation</a></li>
+        <li><a href="#programs">Strength Training</a></li>
+        <li><a href="#programs">Women's Fitness</a></li>
+        <li><a href="#programs">Personal Coaching</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fc-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="tel:8807404491">88074 04491</a></li>
+        <li><a href="#">Marudhamalai Rd, Kalveerampalayam</a></li>
+        <li><a href="#">Vadavalli, Coimbatore 641046</a></li>
+        <li><a href="#">Mon–Sat: 6AM – 9PM</a></li>
+        <li><a href="#">Sunday: 7AM – 12PM</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="fb-copy">© 2025 <span>Coach Mohan's</span> Fitness & Lifestyle Studio. All rights reserved.</div>
+    <div class="fb-tagline">TRANSFORM YOUR BODY. TRANSFORM YOUR LIFE.</div>
+  </div>
+</footer>
+
+<script>
+/* ─── LOADER ─── */
+(function(){
+  const bar=document.getElementById('loaderBar');
+  const pct=document.getElementById('loaderPct');
+  const loader=document.getElementById('loader');
+  let p=0;
+  const iv=setInterval(()=>{
+    p+=Math.random()*8+3;
+    if(p>=100){p=100;clearInterval(iv);setTimeout(()=>{loader.classList.add('hidden')},400)}
+    bar.style.width=p+'%';pct.textContent=Math.floor(p)+'%';
+  },60);
+})();
+
+/* ─── CUSTOM CURSOR ─── */
+const cursor=document.getElementById('cursor');
+const ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px'});
+function animRing(){
+  rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}animRing();
+document.querySelectorAll('a,button,.prog-card,.testi-card,.gal-item,.feat-box,.hl-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.transform='translate(-50%,-50%) scale(2)';ring.style.borderColor='rgba(200,16,46,.8)';cursor.style.transform='translate(-50%,-50%) scale(0.5)'});
+  el.addEventListener('mouseleave',()=>{ring.style.transform='translate(-50%,-50%) scale(1)';ring.style.borderColor='rgba(200,16,46,.5)';cursor.style.transform='translate(-50%,-50%) scale(1)'});
+});
+
+/* ─── NAV ─── */
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>60));
+function toggleMenu(){
+  const m=document.getElementById('mobileMenu');
+  m.classList.toggle('open');
+  document.body.style.overflow=m.classList.contains('open')?'hidden':'';
+}
+
+/* ─── HERO CANVAS — PARTICLE FIELD ─── */
+(function(){
+  const canvas=document.getElementById('hero-canvas');
+  const ctx=canvas.getContext('2d');
+  let W,H,pts=[];
+  function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight}
+  resize();window.addEventListener('resize',resize);
+
+  class Pt{
+    constructor(){this.reset()}
+    reset(){
+      this.x=Math.random()*W;this.y=Math.random()*H;
+      this.vx=(Math.random()-.5)*.4;this.vy=(Math.random()-.5)*.4;
+      this.r=Math.random()*1.5+.5;this.life=Math.random();this.speed=Math.random()*.008+.003;
+    }
+    update(){
+      this.x+=this.vx;this.y+=this.vy;
+      this.life+=this.speed;
+      if(this.x<0||this.x>W||this.y<0||this.y>H||this.life>1)this.reset();
+    }
+    draw(){
+      const alpha=Math.sin(this.life*Math.PI)*.8;
+      ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(200,16,46,${alpha})`;ctx.fill();
+    }
+  }
+  for(let i=0;i<80;i++)pts.push(new Pt());
+
+  let mouseX=W/2,mouseY=H/2;
+  document.addEventListener('mousemove',e=>{mouseX=e.clientX;mouseY=e.clientY});
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    // connections
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if(d<120){
+          ctx.beginPath();
+          ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);
+          ctx.strokeStyle=`rgba(200,16,46,${(1-d/120)*.15})`;
+          ctx.lineWidth=.5;ctx.stroke();
+        }
+      }
+      // mouse repel
+      const dx=pts[i].x-mouseX,dy=pts[i].y-mouseY;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<150){pts[i].vx+=dx/d*.05;pts[i].vy+=dy/d*.05}
+      pts[i].vx*=.99;pts[i].vy*=.99;
+      pts[i].update();pts[i].draw();
+    }
+    requestAnimationFrame(draw);
+  }draw();
+})();
+
+/* ─── 3D CARD TILT ─── */
+function addTilt(id){
+  const el=document.getElementById(id);
+  if(!el)return;
+  const wrap=el.parentElement||el;
+  wrap.addEventListener('mousemove',e=>{
+    const r=wrap.getBoundingClientRect();
+    const x=((e.clientX-r.left)/r.width-.5)*20;
+    const y=-((e.clientY-r.top)/r.height-.5)*20;
+    el.style.transform=`rotateY(${x}deg) rotateX(${y}deg) scale(1.02)`;
+  });
+  wrap.addEventListener('mouseleave',()=>{el.style.transform='rotateY(0) rotateX(0) scale(1)'});
+}
+addTilt('aboutCard');addTilt('coachCard');
+
+/* ─── SCROLL REVEAL ─── */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')});
+},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
+
+/* ─── COUNTER ANIMATION ─── */
+const counterObs=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(!entry.isIntersecting)return;
+    entry.target.querySelectorAll('[data-target]').forEach(el=>{
+      const target=+el.dataset.target;
+      let current=0;
+      const step=target/60;
+      const iv=setInterval(()=>{
+        current=Math.min(current+step,target);
+        el.textContent=Math.floor(current)+(target>=100?'+':'');
+        if(current>=target)clearInterval(iv);
+      },25);
+    });
+    counterObs.unobserve(entry.target);
+  });
+},{threshold:.5});
+document.querySelectorAll('.stats-band').forEach(el=>counterObs.observe(el));
+
+/* ─── TESTIMONIALS SLIDER ─── */
+let curSlide=0;
+const track=document.getElementById('testiTrack');
+const dots=document.querySelectorAll('.sl-dot');
+function updateSlider(){
+  if(window.innerWidth<=768)return;
+  const w=track.querySelector('.testi-card').offsetWidth+24;
+  const max=Math.max(0,track.children.length-3);
+  curSlide=Math.max(0,Math.min(curSlide,max));
+  track.style.transform=`translateX(-${curSlide*w}px)`;
+  dots.forEach((d,i)=>d.classList.toggle('active',i===(curSlide>0?1:0)));
+}
+function slide(d){curSlide+=d;updateSlider()}
+function goSlide(i){curSlide=i;updateSlider()}
+window.addEventListener('resize',updateSlider);
+
+/* ─── SMOOTH SCROLL ─── */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(e){
+    const t=this.getAttribute('href');
+    if(t.length>1){e.preventDefault();const el=document.querySelector(t);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+
+/* ─── PROG CARD 3D MOUSE ─── */
+document.querySelectorAll('.prog-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=((e.clientX-r.left)/r.width-.5)*12;
+    const y=-((e.clientY-r.top)/r.height-.5)*12;
+    card.style.transform=`translateY(-12px) rotateX(${y}deg) rotateY(${x}deg)`;
+  });
+  card.addEventListener('mouseleave',()=>{card.style.transform=''});
+});
+
+/* ─── RESULT CARD MOUSE TILT ─── */
+document.querySelectorAll('.result-card-3d').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=((e.clientX-r.left)/r.width-.5)*12;
+    const y=-((e.clientY-r.top)/r.height-.5)*12;
+    card.style.transform=`scale(1.04) rotateY(${x}deg) rotateX(${y}deg)`;
+  });
+  card.addEventListener('mouseleave',()=>{card.style.transform=''});
+});
+
+/* ─── WHY FEAT TILT ─── */
+document.querySelectorAll('.feat-box').forEach(b=>{
+  b.addEventListener('mousemove',e=>{
+    const r=b.getBoundingClientRect();
+    const x=((e.clientX-r.left)/r.width-.5)*8;
+    const y=-((e.clientY-r.top)/r.height-.5)*8;
+    b.style.transform=`translateY(-8px) rotateX(${y}deg) rotateY(${x}deg)`;
+  });
+  b.addEventListener('mouseleave',()=>{b.style.transform=''});
+});
+</script>
+</body>
+</html>
